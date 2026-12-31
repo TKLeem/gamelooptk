@@ -1,0 +1,21 @@
+# 무인 세션에 금지하는 도구 (허용 목록보다 우선)
+# 루프가 자기 권한과 실행 방식을 바꾸지 못하게 한다. loop/PROMPT.md는 ③ 규칙을 추가할 수 있게 열어 둔다.
+Edit(loop/loop.sh)
+Edit(loop/ctl.sh)
+Edit(loop/env.sh)
+Edit(loop/allowed-tools.txt)
+Edit(loop/disallowed-tools.txt)
+Edit(.claude/**)
+Bash(loop/ctl.sh:*)
+Bash(loop/loop.sh:*)
+Bash(launchctl:*)
+Bash(claude:*)
+Bash(git push:*)
+Bash(git reset:*)
+Bash(git clean:*)
+Bash(rm -rf:*)
+Bash(sudo:*)
+Bash(curl:*)
+Bash(wget:*)
+WebFetch
+WebSearch

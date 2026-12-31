@@ -1,0 +1,27 @@
+# 무인 세션에 허용하는 도구 (한 줄에 하나). 여기 없는 명령은 거부된다.
+Read
+Edit
+Write
+Glob
+Grep
+Skill
+Bash(git status:*)
+Bash(git diff:*)
+Bash(git log:*)
+Bash(git show:*)
+Bash(git add:*)
+Bash(git commit:*)
+Bash(git mv:*)
+Bash(ls:*)
+Bash(cat:*)
+Bash(head:*)
+Bash(tail:*)
+Bash(wc:*)
+Bash(grep:*)
+Bash(mkdir:*)
+Bash(touch loop/STOP)
+
+# 이 프로젝트의 실행·검사·스크린샷 명령을 아래에 추가한다. 예:
+# Bash(npm test:*)
+# Bash(npm run build:*)
+# Bash(tools/test/run_tests.sh:*)
