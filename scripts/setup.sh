@@ -103,24 +103,25 @@ list() {
     "macos/README.md" "$README_DST"
 }
 
-# .gitignore: 새로 만들 때만 빌드 산출물을 넣는다. 기존 파일에는 루프가 쓰는 줄만 더한다.
+# .gitignore: 기존 내용을 보존하고 비밀 값과 루프 산출물 보호 규칙을 보강한다.
 update_gitignore() {
   local GI="$DIR/.gitignore" added line
   if [ ! -e "$GI" ]; then
-    printf '%s\n' "# 시스템" ".DS_Store" "" "# 빌드 산출물" "build/" "dist/" "node_modules/" "__pycache__/" ".godot/" \
-      "" "# 비밀 값" ".env" "" "# 자율 개발 루프" "logs/" "loop/state/" "loop/STOP" > "$GI"
+    : > "$GI"
+  fi
+  added=0
+  for line in ".DS_Store" "build/" "dist/" "node_modules/" "__pycache__/" ".godot/" \
+    ".env" ".env.*" "!.env.example" "*.pem" "*.key" \
+    "logs/" "loop/state/" "loop/STOP"; do
+    grep -qxF -- "$line" "$GI" && continue
+    # 마지막 줄에 줄바꿈이 없으면 붙어 버린다.
+    [ -s "$GI" ] && [ -n "$(tail -c 1 "$GI")" ] && echo >> "$GI"
+    echo "$line" >> "$GI"
+    added=1
+  done
+  if [ "$added" -eq 1 ]; then
     created+=(".gitignore")
-    echo "CREATED: .gitignore"
-  else
-    added=0
-    for line in "logs/" "loop/state/" "loop/STOP"; do
-      grep -qxF -- "$line" "$GI" && continue
-      # 마지막 줄에 줄바꿈이 없으면 붙어 버린다.
-      [ -s "$GI" ] && [ -n "$(tail -c 1 "$GI")" ] && echo >> "$GI"
-      echo "$line" >> "$GI"
-      added=1
-    done
-    [ "$added" -eq 1 ] && { created+=(".gitignore"); echo "UPDATED: .gitignore"; }
+    echo "UPDATED: .gitignore (비밀 값 및 루프 산출물 보호 규칙)"
   fi
 }
 
